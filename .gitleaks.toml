@@ -1,0 +1,6 @@
+title = "Urban Sip gitleaks config"
+[extend]
+useDefault = true
+[allowlist]
+description = "Public SPKI pin placeholders and test fixtures"
+paths = ['''__tests__/''', '''\.env\.(development|staging|production|test)$''']
