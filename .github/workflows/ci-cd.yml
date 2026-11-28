@@ -90,7 +90,7 @@ jobs:
       - run: npm ci
       - name: Jest (coverage thresholds enforced)
         run: npm run test:coverage
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: jest-coverage-report
@@ -150,12 +150,12 @@ jobs:
       - name: Remove keystore from workspace
         if: always()
         run: rm -f android/app/urban-sip-release.keystore
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: android-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 14
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: needs.check-secrets.outputs.has_keystore == 'true'
         with:
           name: android-release-aab
@@ -202,7 +202,7 @@ jobs:
           xcodebuild -workspace UrbanSip.xcworkspace -scheme UrbanSip \
             -configuration Release -sdk iphoneos \
             -archivePath build/UrbanSip.xcarchive CODE_SIGNING_ALLOWED=NO archive
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ios-simulator-app
           path: ios/build/Build/Products/Debug-iphonesimulator/UrbanSip.app
@@ -245,7 +245,7 @@ jobs:
           script: |
             nohup npx react-native start > metro.log 2>&1 &
             npm run e2e:test:android -- --headless --record-logs failing
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: detox-android-artifacts
@@ -281,7 +281,7 @@ jobs:
         run: |
           nohup npx react-native start > metro.log 2>&1 &
           npm run e2e:test:ios -- --headless --record-logs failing
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: detox-ios-artifacts
