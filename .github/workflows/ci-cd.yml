@@ -315,7 +315,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && needs.check-secrets.outputs.has_firebase == 'true'
     environment: ${{ github.event.inputs.deploy_target == 'production' && 'production' || 'staging' }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: android-debug-apk
           path: artifacts/android
