@@ -87,6 +87,15 @@ android {
         testBuildType System.getProperty('testBuildType', 'debug')
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
+
+lint {
+        abortOnError true
+        checkReleaseBuilds false
+        checkTestSources false
+        checkDependencies false
+        ignoreTestSources true
+    }
+
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
