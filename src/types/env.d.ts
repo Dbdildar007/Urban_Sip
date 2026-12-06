@@ -4,4 +4,6 @@ declare module '@env' {
   export const SSL_PINS: string | undefined;
   export const ENABLE_PINNING: string | undefined;
   export const SENTRY_DSN: string | undefined;
+  export const SUPABASE_URL: string | undefined;
+  export const SUPABASE_ANON_KEY: string | undefined;
 }

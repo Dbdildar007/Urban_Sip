@@ -20,7 +20,8 @@ describe('navigation flows (integration)', () => {
     expect(screen.getByTestId('splash-screen')).toBeTruthy();
     expect(await screen.findByTestId('welcome-screen', {}, {timeout: 6000})).toBeTruthy();
     await fireEvent.press(screen.getByTestId('welcome-mobile-signin-btn'));
-    expect(await screen.findByText('Hello MobileOtpLoginScreen')).toBeTruthy();
+    expect(await screen.findByTestId('screen-MobileOtpLoginScreen')).toBeTruthy();
+    expect(screen.getByText('Your table is waiting.')).toBeTruthy();
   });
 
   it('Splash -> Welcome -> Guest -> Tabs, then switches through every tab', async () => {
@@ -28,7 +29,8 @@ describe('navigation flows (integration)', () => {
     await renderWithProviders(<RootNavigator />);
     await screen.findByTestId('welcome-screen', {}, {timeout: 6000});
     await fireEvent.press(screen.getByTestId('welcome-guest-locations-btn'));
-    expect(await screen.findByText('Hello HomeMenuScreen')).toBeTruthy();
+    expect(await screen.findByTestId('home-menu-screen')).toBeTruthy();
+    expect(screen.getByText('Urban Sip — Home Menu')).toBeTruthy();
 
     await fireEvent.press(screen.getByTestId('tab-DiningBooking'));
     expect(await screen.findByText('Hello DiningBookingScreen')).toBeTruthy();
@@ -37,13 +39,13 @@ describe('navigation flows (integration)', () => {
     await fireEvent.press(screen.getByTestId('tab-AccountProfile'));
     expect(await screen.findByText('Hello AccountProfileScreen')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('tab-HomeMenu'));
-    expect(await screen.findByText('Hello HomeMenuScreen')).toBeTruthy();
+    expect(await screen.findByTestId('home-menu-screen')).toBeTruthy();
   });
 
   it('skips Welcome when a session already exists', async () => {
     await secureSet(SecureKeys.accessToken, 'token');
     await renderWithProviders(<RootNavigator />);
-    expect(await screen.findByText('Hello HomeMenuScreen', {}, {timeout: 6000})).toBeTruthy();
+    expect(await screen.findByTestId('home-menu-screen', {}, {timeout: 6000})).toBeTruthy();
     expect(screen.queryByTestId('welcome-screen')).toBeNull();
   });
 });

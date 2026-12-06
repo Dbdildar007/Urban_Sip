@@ -21,7 +21,6 @@ try {
   BlurImpl = null;
 }
 
-
 export interface GlassSurfaceProps {
   children?: React.ReactNode;
   style?: StyleProp<ViewStyle>;
@@ -59,7 +58,7 @@ export const GlassSurface: React.FC<GlassSurfaceProps> = ({
       ]}>
       {BlurImpl ? (
         <BlurImpl
-          style={[StyleSheet.absoluteFill, {borderRadius}]}
+          style={StyleSheet.absoluteFill}
           blurType={isLight ? 'light' : 'dark'}
           blurAmount={Platform.OS === 'android' ? Math.min(blurAmount, 16) : blurAmount}
           reducedTransparencyFallbackColor={

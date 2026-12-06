@@ -2,11 +2,11 @@ import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {SplashScreen} from '../screens/splash/SplashScreen';
 import WelcomeScreen from '../screens/welcome/WelcomeScreen';
+import {MobileOtpLoginScreen} from '../screens/auth/MobileOtpLoginScreen';
 import {
   ActiveDineInScreen,
   CartCheckoutScreen,
   DishCustomizationSheetScreen,
-  MobileOtpLoginScreen,
   OffersRewardsScreen,
   OrderHistoryScreen,
   SavedAddressesScreen,

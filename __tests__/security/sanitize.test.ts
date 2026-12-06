@@ -69,3 +69,20 @@ describe('isSecureUrl', () => {
     expect(isSecureUrl('http://evil.com', true)).toBe(false);
   });
 });
+
+import {formatIndianMobile, toE164, toTenDigitMobile} from '../../src/security/sanitize';
+
+describe('mobile helpers', () => {
+  it('toTenDigitMobile strips prefixes and caps length', () => {
+    expect(toTenDigitMobile('+91 98765 43210')).toBe('9876543210');
+    expect(toTenDigitMobile('09876543210')).toBe('9876543210');
+    expect(toTenDigitMobile('98765432109999')).toBe('9876543210');
+    expect(toTenDigitMobile('abc')).toBe('');
+    expect(toTenDigitMobile('98765')).toBe('98765');
+  });
+  it('formats and converts to E.164', () => {
+    expect(formatIndianMobile('9876543210')).toBe('98765 43210');
+    expect(formatIndianMobile('98765')).toBe('98765');
+    expect(toE164('9876543210')).toBe('+919876543210');
+  });
+});

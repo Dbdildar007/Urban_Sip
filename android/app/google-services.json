@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "824591666885",
+    "project_id": "urban-sip-64805",
+    "storage_bucket": "urban-sip-64805.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:824591666885:android:0345aef246e66fe5242aac",
+        "android_client_info": {
+          "package_name": "com.urbansip"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDXkFnEBM-EzJKgG21Qv2f8IWwffSCxGIQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -77,57 +77,20 @@ export const FontFamily = {
  */
 export const Typography = {
   fontFamily: FontFamily.regular,
-  displayLg: {
-    fontFamily: FontFamily.bold,
-    fontSize: 40,
-    lineHeight: 48,
-    letterSpacing: -0.8,
-  },
-  headlineLg: {
-    fontFamily: FontFamily.bold,
-    fontSize: 32,
-    lineHeight: 40,
-    letterSpacing: -0.48,
-  },
+  displayLg: {fontFamily: FontFamily.bold, fontSize: 40, lineHeight: 48, letterSpacing: -0.8},
+  headlineLg: {fontFamily: FontFamily.bold, fontSize: 32, lineHeight: 40, letterSpacing: -0.48},
   headlineLgMobile: {
     fontFamily: FontFamily.bold,
     fontSize: 26,
     lineHeight: 34,
     letterSpacing: -0.26,
   },
-  headlineMd: {
-    fontFamily: FontFamily.semiBold,
-    fontSize: 22,
-    lineHeight: 28,
-    letterSpacing: -0.22,
-  },
-  titleMd: {
-    fontFamily: FontFamily.semiBold,
-    fontSize: 18,
-    lineHeight: 24,
-  },
-  bodyLg: {
-    fontFamily: FontFamily.regular,
-    fontSize: 16,
-    lineHeight: 24,
-  },
-  bodyMd: {
-    fontFamily: FontFamily.regular,
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  labelLg: {
-    fontFamily: FontFamily.semiBold,
-    fontSize: 14,
-    lineHeight: 18,
-    letterSpacing: 0.14,
-  },
-  labelMd: {
-    fontFamily: FontFamily.medium,
-    fontSize: 12,
-    lineHeight: 16,
-    letterSpacing: 0.24,
-  },
+  headlineMd: {fontFamily: FontFamily.semiBold, fontSize: 22, lineHeight: 28, letterSpacing: -0.22},
+  titleMd: {fontFamily: FontFamily.semiBold, fontSize: 18, lineHeight: 24},
+  bodyLg: {fontFamily: FontFamily.regular, fontSize: 16, lineHeight: 24},
+  bodyMd: {fontFamily: FontFamily.regular, fontSize: 14, lineHeight: 20},
+  labelLg: {fontFamily: FontFamily.semiBold, fontSize: 14, lineHeight: 18, letterSpacing: 0.14},
+  labelMd: {fontFamily: FontFamily.medium, fontSize: 12, lineHeight: 16, letterSpacing: 0.24},
   numericPrice: {
     fontFamily: FontFamily.bold,
     fontSize: 18,

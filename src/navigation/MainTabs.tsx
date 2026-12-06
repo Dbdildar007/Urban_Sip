@@ -4,11 +4,10 @@ import {FloatingGlassTabBar} from '../components/glass/FloatingGlassTabBar';
 import {
   AccountProfileScreen,
   ActiveOrdersScreen,
-  DiningBookingScreen,
-  HomeMenuScreen,
+  DiningBookingScreen
 } from '../screens/placeholders';
 import type {MainTabParamList} from './types';
-
+import HomeMenuScreen from '../screens/home/HomeMenuScreen';
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
 const renderTabBar = (props: React.ComponentProps<typeof FloatingGlassTabBar>) => (

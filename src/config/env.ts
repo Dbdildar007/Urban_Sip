@@ -1,4 +1,11 @@
-import {API_BASE_URL, APP_ENV, ENABLE_PINNING, SSL_PINS} from '@env';
+import {
+  API_BASE_URL,
+  APP_ENV,
+  ENABLE_PINNING,
+  SSL_PINS,
+  SUPABASE_ANON_KEY,
+  SUPABASE_URL,
+} from '@env';
 
 export type AppEnvironment = 'development' | 'staging' | 'production' | 'test';
 
@@ -8,6 +15,8 @@ export interface AppConfig {
   enablePinning: boolean;
   sslPins: string[];
   isProduction: boolean;
+  supabaseUrl: string;
+  supabaseAnonKey: string;
 }
 
 const KNOWN_ENVS: string[] = ['development', 'staging', 'production', 'test'];
@@ -18,6 +27,8 @@ export const buildConfig = (raw: {
   API_BASE_URL?: string;
   ENABLE_PINNING?: string;
   SSL_PINS?: string;
+  SUPABASE_URL?: string;
+  SUPABASE_ANON_KEY?: string;
 }): AppConfig => {
   const env = (
     KNOWN_ENVS.includes(raw.APP_ENV ?? '') ? raw.APP_ENV : 'development'
@@ -31,6 +42,8 @@ export const buildConfig = (raw: {
       .map(p => p.trim())
       .filter(Boolean),
     isProduction: env === 'production',
+    supabaseUrl: raw.SUPABASE_URL ?? '',
+    supabaseAnonKey: raw.SUPABASE_ANON_KEY ?? '',
   };
 };
 
@@ -39,4 +52,6 @@ export const AppConfigInstance: AppConfig = buildConfig({
   API_BASE_URL,
   ENABLE_PINNING,
   SSL_PINS,
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY,
 });

@@ -14,7 +14,11 @@ export type IconName =
   | 'orders'
   | 'account'
   | 'plus'
-  | 'minus';
+  | 'minus'
+  | 'alert'
+  | 'check'
+  | 'edit'
+  | 'shield';
 
 const PATHS: Record<IconName, string[]> = {
   martini: ['M4.5 4h15L12 12.5z', 'M12 12.5V20', 'M8 20.5h8'],
@@ -38,6 +42,10 @@ const PATHS: Record<IconName, string[]> = {
   account: ['M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', 'M4.5 21a7.5 7.5 0 0 1 15 0'],
   plus: ['M12 5v14', 'M5 12h14'],
   minus: ['M5 12h14'],
+  alert: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M12 8v5', 'M12 16.5v.01'],
+  check: ['M5 12.5l4.5 4.5L19 7.5'],
+  edit: ['M4 20h4L19 9l-4-4L4 16z', 'M13.5 6.5l4 4'],
+  shield: ['M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z', 'M9 12l2 2 4-4'],
 };
 
 export interface IconProps {

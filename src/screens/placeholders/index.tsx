@@ -8,9 +8,9 @@ const make = (name: string, opts: {inTabs?: boolean; showBack?: boolean}) => {
 };
 
 // Auth
-export const MobileOtpLoginScreen = make('MobileOtpLoginScreen', {showBack: true});
+//export const MobileOtpLoginScreen = make('MobileOtpLoginScreen', {inTabs: true});
 // Main tabs
-export const HomeMenuScreen = make('HomeMenuScreen', {inTabs: true});
+export {default as HomeMenuScreen} from '../home/HomeMenuScreen';
 export const DiningBookingScreen = make('DiningBookingScreen', {inTabs: true});
 export const ActiveOrdersScreen = make('ActiveOrdersScreen', {inTabs: true});
 export const AccountProfileScreen = make('AccountProfileScreen', {inTabs: true});

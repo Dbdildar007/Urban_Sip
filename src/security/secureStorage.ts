@@ -44,4 +44,7 @@ export const SecureKeys = {
   accessToken: 'access_token',
   refreshToken: 'refresh_token',
   guestMode: 'guest_mode',
+  otpSendHistory: 'otp_send_history',
+  deviceId: 'device_id',
+  pendingProfileSync: 'pending_profile_sync',
 } as const;

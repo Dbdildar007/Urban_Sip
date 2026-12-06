@@ -1,12 +1,12 @@
 import React from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
 import {useNavigation} from '@react-navigation/native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Colors, Radii, Spacing, Typography} from '../../theme/designTokens';
 import {useResponsive} from '../../theme/responsive';
 import {Icon} from '../icons/Icon';
 import {AppText} from './AppText';
+import {GlassBackdrop} from './GlassBackdrop';
 import {GlassSurface} from './GlassSurface';
 
 export interface ScreenPlaceholderProps {
@@ -24,12 +24,7 @@ export const ScreenPlaceholder: React.FC<ScreenPlaceholderProps> = ({name, inTab
 
   return (
     <View testID={`screen-${name}`} style={styles.root}>
-      <LinearGradient
-        colors={[Colors.surface, Colors.surfaceContainer, Colors.secondaryContainer]}
-        style={StyleSheet.absoluteFill}
-      />
-      <View style={[styles.orb, styles.orbTop]} />
-      <View style={[styles.orb, styles.orbBottom]} />
+      <GlassBackdrop />
       <View
         style={[
           styles.content,
@@ -79,14 +74,4 @@ const styles = StyleSheet.create({
   card: {padding: 32, alignItems: 'center'},
   back: {alignSelf: 'flex-start'},
   backInner: {width: 44, height: 44, alignItems: 'center', justifyContent: 'center'},
-  orb: {position: 'absolute', borderRadius: 999, opacity: 0.45},
-  orbTop: {width: 260, height: 260, top: -80, right: -80, backgroundColor: Colors.primaryContainer},
-  orbBottom: {
-    width: 300,
-    height: 300,
-    bottom: -120,
-    left: -100,
-    backgroundColor: Colors.luminousGold,
-    opacity: 0.25,
-  },
 });

@@ -61,3 +61,21 @@ export const isSecureUrl = (url: string, allowLocalhost = false): boolean => {
     return false;
   }
 };
+
+/** Strips +91 / 91 / 0 prefixes from typed or pasted input and keeps at most 10 digits. */
+export const toTenDigitMobile = (input: unknown): string => {
+  let digits = sanitizeDigits(input, 13);
+  if (digits.length > 10 && digits.startsWith('91')) {
+    digits = digits.slice(2);
+  } else if (digits.length > 10 && digits.startsWith('0')) {
+    digits = digits.slice(1);
+  }
+  return digits.slice(0, 10);
+};
+
+/** "9876543210" -> "98765 43210" */
+export const formatIndianMobile = (digits: string): string =>
+  digits.length > 5 ? `${digits.slice(0, 5)} ${digits.slice(5)}` : digits;
+
+/** "9876543210" -> "+919876543210" */
+export const toE164 = (tenDigits: string): string => `+91${tenDigits}`;

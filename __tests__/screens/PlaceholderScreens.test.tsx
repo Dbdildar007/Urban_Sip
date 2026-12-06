@@ -4,8 +4,6 @@ import * as Screens from '../../src/screens/placeholders';
 import {renderWithProviders} from '../../test-utils/renderWithProviders';
 
 const cases: Array<[string, React.FC]> = [
-  ['MobileOtpLoginScreen', Screens.MobileOtpLoginScreen],
-  ['HomeMenuScreen', Screens.HomeMenuScreen],
   ['DiningBookingScreen', Screens.DiningBookingScreen],
   ['ActiveOrdersScreen', Screens.ActiveOrdersScreen],
   ['AccountProfileScreen', Screens.AccountProfileScreen],
@@ -25,7 +23,13 @@ describe('placeholder screens', () => {
     expect(screen.getByTestId(`screen-${name}`)).toBeTruthy();
   });
 
-  it('covers every required screen', () => {
-    expect(cases).toHaveLength(12);
+  it('covers every required placeholder screen', () => {
+    expect(cases).toHaveLength(10);
+  });
+
+  it('HomeMenuScreen renders its menu header', async () => {
+    await renderWithProviders(<Screens.HomeMenuScreen />);
+    expect(screen.getByText('Urban Sip — Home Menu')).toBeTruthy();
+    expect(screen.getByTestId('home-menu-screen')).toBeTruthy();
   });
 });

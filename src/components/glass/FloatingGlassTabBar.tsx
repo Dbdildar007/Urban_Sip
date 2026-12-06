@@ -55,7 +55,7 @@ export const FloatingGlassTabBar: React.FC<BottomTabBarProps> = ({state, navigat
                   <Icon
                     name={meta.icon}
                     size={22}
-                    color={focused ? Colors.primaryContainer : Colors.onSurfaceVariant}
+                    color={focused ? Colors.primary : Colors.onSurfaceVariant}
                     strokeWidth={focused ? 2.3 : 1.8}
                   />
                 </View>
@@ -82,14 +82,15 @@ const styles = StyleSheet.create({
   iconWrap: {
     width: 48,
     height: 30,
-    borderRadius: Radii.full,
+    borderRadius: 15,
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
   },
   iconWrapActive: {
-    backgroundColor: 'rgba(4,226,197,0.16)',
-    shadowColor: Colors.primaryContainer,
-    shadowOpacity: 0.7,
+    backgroundColor: 'rgba(122,31,61,0.12)',
+    shadowColor: Colors.primary,
+    shadowOpacity: 0.35,
     shadowRadius: 10,
     shadowOffset: {width: 0, height: 4},
   },

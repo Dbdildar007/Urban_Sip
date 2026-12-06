@@ -47,19 +47,25 @@ export const GlassButton: React.FC<GlassButtonProps> = ({
       onPress={onPress}
       style={({pressed}) => [
         styles.base,
-        {height, borderRadius: Radii.full, opacity: inactive ? 0.55 : pressed ? 0.88 : 1},
-        isPrimary && styles.glow,
+        {
+          height,
+          borderRadius: Radii.full,
+          opacity: pressed && !inactive ? 0.9 : 1,
+        },
         style,
       ]}>
       {isPrimary ? (
         <LinearGradient
-          colors={[Colors.primary, '#00A892', Colors.primaryContainer]}
+          colors={
+            inactive
+              ? [Colors.surfaceTint, Colors.onSurface]
+              : [Colors.primary, '#00A892']
+          }
           start={{x: 0, y: 0.5}}
           end={{x: 1, y: 0.5}}
           style={[StyleSheet.absoluteFill, {borderRadius: Radii.full}]}
         />
       ) : null}
-      {isPrimary ? <View pointerEvents="none" style={styles.specular} /> : null}
       <View style={styles.row}>
         {loading ? (
           <ActivityIndicator color={fg} />
@@ -81,23 +87,8 @@ const styles = StyleSheet.create({
   base: {
     justifyContent: 'center',
     alignItems: 'center',
-    overflow: 'visible',
+    overflow: 'hidden',
     paddingHorizontal: 20,
   },
   row: {flexDirection: 'row', alignItems: 'center', gap: 10},
-  specular: {
-    position: 'absolute',
-    top: 1,
-    left: 24,
-    right: 24,
-    height: 1.5,
-    backgroundColor: 'rgba(255,255,255,0.45)',
-  },
-  glow: {
-    shadowColor: Colors.primaryContainer,
-    shadowOffset: {width: 0, height: 12},
-    shadowOpacity: 0.35,
-    shadowRadius: 18,
-    elevation: 8,
-  },
 });
