@@ -146,7 +146,7 @@ jobs:
           fi
       - name: Lint + assemble debug
         working-directory: android
-        run: ./gradlew lintDebug assembleDebug --stacktrace
+        run: ./gradlew :app:lintDebug assembleDebug --stacktrace
       - name: Bundle signed release AAB
         if: needs.check-secrets.outputs.has_keystore == 'true'
         working-directory: android
