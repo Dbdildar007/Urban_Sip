@@ -8,5 +8,5 @@
     "resolveJsonModule": true
   },
   "include": ["**/*.ts", "**/*.tsx", "*.js"],
-  "exclude": ["**/node_modules", "**/Pods", "e2e", "android", "ios", "coverage"]
+  "exclude": ["**/node_modules", "**/Pods", "e2e", "android", "ios", "coverage","supabase"]
 }
